@@ -1,0 +1,29 @@
+# Python / Backend
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+*.db
+backend/screenshots/
+backend/browser_profile/
+browser_profile/
+.env
+
+# Swift / Xcode / iOS
+.build/
+.swiftpm/
+xcuserdata/
+*.xcuserstate
+DerivedData/
+Config.local.xcconfig
+
+# OS
+.DS_Store
+
+# UI audit renders
+artifacts/
+
+# Unrelated local host instructions
+instructions.md

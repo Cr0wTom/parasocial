@@ -1,0 +1,384 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AA0000010000000000000001 /* ParasocialApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000001 /* ParasocialApp.swift */; };
+		AA0000020000000000000002 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000020000000000000002 /* AppState.swift */; };
+		AA0000030000000000000003 /* FeedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000030000000000000003 /* FeedView.swift */; };
+		AA0000040000000000000004 /* TuneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000040000000000000004 /* TuneView.swift */; };
+		AA0000050000000000000005 /* SystemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000050000000000000005 /* SystemView.swift */; };
+		AA0000060000000000000006 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000060000000000000006 /* Theme.swift */; };
+		AA0000070000000000000007 /* BrutalistSteppedSlider.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000070000000000000007 /* BrutalistSteppedSlider.swift */; };
+		AA0000100000000000000010 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000100000000000000010 /* Models.swift */; };
+		AA0000120000000000000012 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000120000000000000012 /* KeychainHelper.swift */; };
+		AA0000130000000000000013 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB0000130000000000000013 /* Assets.xcassets */; };
+		AA0000140000000000000014 /* ParasocialCoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000140000000000000014 /* ParasocialCoreTests.swift */; };
+		AA0000150000000000000015 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000100000000000000010 /* Models.swift */; };
+		AA0000170000000000000017 /* KeychainHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000120000000000000012 /* KeychainHelper.swift */; };
+		AA0000180000000000000018 /* BreathingOrbView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000160000000000000016 /* BreathingOrbView.swift */; };
+		AA0000200000000000000020 /* LocalIntelligence.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000180000000000000018 /* LocalIntelligence.swift */; };
+		AA0000210000000000000021 /* OnDeviceSpeechService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000190000000000000019 /* OnDeviceSpeechService.swift */; };
+		AA0000220000000000000022 /* LocalMemoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000200000000000000020 /* LocalMemoryStore.swift */; };
+		AA0000230000000000000023 /* LocalMemoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000200000000000000020 /* LocalMemoryStore.swift */; };
+		AA0000240000000000000024 /* LocalProactivityEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000210000000000000021 /* LocalProactivityEngine.swift */; };
+		AA0000250000000000000025 /* LocalProactivityEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000210000000000000021 /* LocalProactivityEngine.swift */; };
+		AA0000260000000000000026 /* Onboarding.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000220000000000000022 /* Onboarding.swift */; };
+		AA0000270000000000000027 /* Onboarding.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000220000000000000022 /* Onboarding.swift */; };
+		AA0000280000000000000028 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000230000000000000023 /* OnboardingView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		BB0000000000000000000001 /* Parasocial.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Parasocial.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB0000000000000000000002 /* ParasocialCoreTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ParasocialCoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB0000010000000000000001 /* ParasocialApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParasocialApp.swift; sourceTree = "<group>"; };
+		BB0000020000000000000002 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		BB0000030000000000000003 /* FeedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedView.swift; sourceTree = "<group>"; };
+		BB0000040000000000000004 /* TuneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TuneView.swift; sourceTree = "<group>"; };
+		BB0000050000000000000005 /* SystemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemView.swift; sourceTree = "<group>"; };
+		BB0000060000000000000006 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		BB0000070000000000000007 /* BrutalistSteppedSlider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrutalistSteppedSlider.swift; sourceTree = "<group>"; };
+		BB0000100000000000000010 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		BB0000120000000000000012 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
+		BB0000130000000000000013 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		BB0000140000000000000014 /* ParasocialCoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParasocialCoreTests.swift; sourceTree = "<group>"; };
+		BB0000150000000000000015 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		BB0000160000000000000016 /* BreathingOrbView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathingOrbView.swift; sourceTree = "<group>"; };
+		BB0000180000000000000018 /* LocalIntelligence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalIntelligence.swift; sourceTree = "<group>"; };
+		BB0000190000000000000019 /* OnDeviceSpeechService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnDeviceSpeechService.swift; sourceTree = "<group>"; };
+		BB0000200000000000000020 /* LocalMemoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalMemoryStore.swift; sourceTree = "<group>"; };
+		BB0000210000000000000021 /* LocalProactivityEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalProactivityEngine.swift; sourceTree = "<group>"; };
+		BB0000220000000000000022 /* Onboarding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Onboarding.swift; sourceTree = "<group>"; };
+		BB0000230000000000000023 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		BB0000240000000000000024 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+		BB0000250000000000000025 /* Config.example.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.example.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		CC0000010000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				CC0000020000000000000002 /* Sources */,
+				CC0000050000000000000005 /* Tests */,
+				BB0000130000000000000013 /* Assets.xcassets */,
+				BB0000150000000000000015 /* Info.plist */,
+				BB0000240000000000000024 /* Config.xcconfig */,
+				BB0000250000000000000025 /* Config.example.xcconfig */,
+				CC0000070000000000000007 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CC0000020000000000000002 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				CC0000030000000000000003 /* ParasocialApp */,
+				CC0000040000000000000004 /* ParasocialCore */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		CC0000030000000000000003 /* ParasocialApp */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000010000000000000001 /* ParasocialApp.swift */,
+				BB0000020000000000000002 /* AppState.swift */,
+				BB0000030000000000000003 /* FeedView.swift */,
+				BB0000040000000000000004 /* TuneView.swift */,
+				BB0000050000000000000005 /* SystemView.swift */,
+				BB0000060000000000000006 /* Theme.swift */,
+				BB0000070000000000000007 /* BrutalistSteppedSlider.swift */,
+				BB0000160000000000000016 /* BreathingOrbView.swift */,
+				BB0000180000000000000018 /* LocalIntelligence.swift */,
+				BB0000190000000000000019 /* OnDeviceSpeechService.swift */,
+				BB0000230000000000000023 /* OnboardingView.swift */,
+			);
+			path = ParasocialApp;
+			sourceTree = "<group>";
+		};
+		CC0000040000000000000004 /* ParasocialCore */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000100000000000000010 /* Models.swift */,
+				BB0000120000000000000012 /* KeychainHelper.swift */,
+				BB0000200000000000000020 /* LocalMemoryStore.swift */,
+				BB0000210000000000000021 /* LocalProactivityEngine.swift */,
+				BB0000220000000000000022 /* Onboarding.swift */,
+			);
+			path = ParasocialCore;
+			sourceTree = "<group>";
+		};
+		CC0000050000000000000005 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				CC0000060000000000000006 /* ParasocialCoreTests */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		CC0000060000000000000006 /* ParasocialCoreTests */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000140000000000000014 /* ParasocialCoreTests.swift */,
+			);
+			path = ParasocialCoreTests;
+			sourceTree = "<group>";
+		};
+		CC0000070000000000000007 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000000000000000000001 /* Parasocial.app */,
+				BB0000000000000000000002 /* ParasocialCoreTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		DD0000010000000000000001 /* Parasocial */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EE0000020000000000000002 /* Build configuration list for PBXNativeTarget "Parasocial" */;
+			buildPhases = (
+				FF0000010000000000000001 /* Sources */,
+				FF0000020000000000000002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Parasocial;
+			productName = Parasocial;
+			productReference = BB0000000000000000000001 /* Parasocial.app */;
+			productType = "com.apple.product-type.application";
+		};
+		DD0000020000000000000002 /* ParasocialCoreTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EE0000030000000000000003 /* Build configuration list for PBXNativeTarget "ParasocialCoreTests" */;
+			buildPhases = (
+				FF0000030000000000000003 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DD0000030000000000000003 /* PBXTargetDependency */,
+			);
+			name = ParasocialCoreTests;
+			productName = ParasocialCoreTests;
+			productReference = BB0000000000000000000002 /* ParasocialCoreTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		000000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = EE0000010000000000000001 /* Build configuration list for PBXProject "Parasocial" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = CC0000010000000000000001;
+			productRefGroup = CC0000070000000000000007 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				DD0000010000000000000001 /* Parasocial */,
+				DD0000020000000000000002 /* ParasocialCoreTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		FF0000020000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000130000000000000013 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		FF0000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000010000000000000001 /* ParasocialApp.swift in Sources */,
+				AA0000020000000000000002 /* AppState.swift in Sources */,
+				AA0000030000000000000003 /* FeedView.swift in Sources */,
+				AA0000040000000000000004 /* TuneView.swift in Sources */,
+				AA0000050000000000000005 /* SystemView.swift in Sources */,
+				AA0000060000000000000006 /* Theme.swift in Sources */,
+				AA0000070000000000000007 /* BrutalistSteppedSlider.swift in Sources */,
+				AA0000100000000000000010 /* Models.swift in Sources */,
+				AA0000120000000000000012 /* KeychainHelper.swift in Sources */,
+				AA0000180000000000000018 /* BreathingOrbView.swift in Sources */,
+				AA0000200000000000000020 /* LocalIntelligence.swift in Sources */,
+				AA0000210000000000000021 /* OnDeviceSpeechService.swift in Sources */,
+				AA0000220000000000000022 /* LocalMemoryStore.swift in Sources */,
+				AA0000240000000000000024 /* LocalProactivityEngine.swift in Sources */,
+				AA0000260000000000000026 /* Onboarding.swift in Sources */,
+				AA0000280000000000000028 /* OnboardingView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FF0000030000000000000003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000140000000000000014 /* ParasocialCoreTests.swift in Sources */,
+				AA0000150000000000000015 /* Models.swift in Sources */,
+				AA0000170000000000000017 /* KeychainHelper.swift in Sources */,
+				AA0000230000000000000023 /* LocalMemoryStore.swift in Sources */,
+				AA0000250000000000000025 /* LocalProactivityEngine.swift in Sources */,
+				AA0000270000000000000027 /* Onboarding.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DD0000030000000000000003 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DD0000010000000000000001 /* Parasocial */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		110000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		110000010000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		110000020000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BB0000240000000000000024 /* Config.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.parasocial.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1";
+			};
+			name = Debug;
+		};
+		110000020000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BB0000240000000000000024 /* Config.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.parasocial.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1";
+			};
+			name = Release;
+		};
+		110000030000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.parasocial.coretests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.9;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Parasocial.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Parasocial";
+			};
+			name = Debug;
+		};
+		110000030000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.parasocial.coretests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.9;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Parasocial.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Parasocial";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		EE0000010000000000000001 /* Build configuration list for PBXProject "Parasocial" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				110000010000000000000001 /* Debug */,
+				110000010000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EE0000020000000000000002 /* Build configuration list for PBXNativeTarget "Parasocial" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				110000020000000000000001 /* Debug */,
+				110000020000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EE0000030000000000000003 /* Build configuration list for PBXNativeTarget "ParasocialCoreTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				110000030000000000000001 /* Debug */,
+				110000030000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 000000010000000000000001 /* Project object */;
+}

@@ -1,0 +1,144 @@
+name: Parasocial CI
+
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  swift-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Audit SwiftUI, iOS 26 guards & project integrity
+        run: python3 scripts/audit_swift.py
+
+  ios-build-and-test:
+    permissions:
+      contents: write
+    # Resolves to macos-26-arm64 (macOS 26.7 + Xcode 26.6 + iOS 26.5 SDK); bare macos-26 label stalls in queue
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Swift Package tests
+        working-directory: ios/Parasocial
+        run: swift test
+
+      - name: Build iOS App for Simulator
+        working-directory: ios/Parasocial
+        run: >
+          xcodebuild
+          -project Parasocial.xcodeproj
+          -scheme Parasocial
+          -sdk iphonesimulator
+          -destination "generic/platform=iOS Simulator"
+          IPHONEOS_DEPLOYMENT_TARGET=26.0
+          CODE_SIGNING_ALLOWED=NO
+          build
+
+      - name: Build & Package Unsigned IPA (for SideStore / AltStore / Scarlet)
+        working-directory: ios/Parasocial
+        run: |
+          rm -rf build Parasocial-unsigned.ipa
+          xcodebuild \
+            -project Parasocial.xcodeproj \
+            -scheme Parasocial \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -configuration Release \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=NO \
+            IPHONEOS_DEPLOYMENT_TARGET=26.0 \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CONFIGURATION_BUILD_DIR="$(pwd)/build/Release-iphoneos" \
+            clean build
+          mkdir -p build/Payload
+          cp -R build/Release-iphoneos/Parasocial.app build/Payload/
+          cd build && zip -qry ../Parasocial-unsigned.ipa Payload
+
+      - name: Verify Unsigned IPA Binary, Bundle & App Icon
+        working-directory: ios/Parasocial
+        run: |
+          set -euo pipefail
+          ls -lh Parasocial-unsigned.ipa
+          unzip -l Parasocial-unsigned.ipa | head -n 15
+          rm -rf /tmp/ipa-verify && mkdir -p /tmp/ipa-verify
+          unzip -q Parasocial-unsigned.ipa -d /tmp/ipa-verify
+          APP_DIR="/tmp/ipa-verify/Payload/Parasocial.app"
+          test -d "$APP_DIR"
+          test -f "$APP_DIR/Parasocial"
+          test -f "$APP_DIR/Info.plist"
+
+          echo "=== lipo -info ==="
+          LIPO_OUT=$(lipo -info "$APP_DIR/Parasocial")
+          echo "$LIPO_OUT"
+          echo "$LIPO_OUT" | grep -q "arm64"
+
+          echo "=== otool -l LC_BUILD_VERSION ==="
+          OTOOL_OUT=$(otool -l "$APP_DIR/Parasocial")
+          echo "$OTOOL_OUT" | grep -A 4 "LC_BUILD_VERSION" || true
+          if echo "$OTOOL_OUT" | grep -q "IOSSIMULATOR"; then
+            echo "ERROR: Binary built for IOSSIMULATOR instead of IOS!"
+            exit 1
+          fi
+          if ! echo "$OTOOL_OUT" | grep -qE "platform (IOS|2)\b"; then
+            echo "ERROR: Binary missing 'platform IOS' in otool output!"
+            exit 1
+          fi
+
+          echo "=== plutil -p Info.plist ==="
+          plutil -p "$APP_DIR/Info.plist"
+          python3 - "$APP_DIR/Info.plist" << 'PY'
+          import plistlib, sys
+          with open(sys.argv[1], "rb") as fh:
+              p = plistlib.load(fh)
+          assert p.get("CFBundleExecutable") == "Parasocial", p.get("CFBundleExecutable")
+          assert p.get("CFBundleIdentifier") == "com.parasocial.app", p.get("CFBundleIdentifier")
+          assert p.get("CFBundlePackageType") == "APPL", p.get("CFBundlePackageType")
+          assert p.get("LSRequiresIPhoneOS") is True, p.get("LSRequiresIPhoneOS")
+          min_os = str(p.get("MinimumOSVersion", ""))
+          assert min_os, "Missing MinimumOSVersion"
+          parts = tuple(int(x) for x in min_os.split(".")[:2])
+          assert parts <= (26, 0), f"MinimumOSVersion too high: {min_os}"
+          print(f"PLIST_OK: bundle={p['CFBundleIdentifier']} MinimumOSVersion={min_os}")
+          PY
+
+          echo "=== App Bundle Assets ==="
+          ls -la "$APP_DIR"
+          if [ ! -f "$APP_DIR/Assets.car" ] && ! ls "$APP_DIR"/AppIcon*.png >/dev/null 2>&1; then
+            echo "ERROR: Missing Assets.car and compiled AppIcon PNGs!"
+            exit 1
+          fi
+          echo "IPA_VERIFICATION_PASS"
+
+      - name: Publish Unsigned IPA to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') && success()
+        working-directory: ios/Parasocial
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          ASSET="Parasocial-${TAG}-unsigned.ipa"
+          cp Parasocial-unsigned.ipa "$ASSET"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ASSET" --clobber
+          else
+            NOTES=$(printf 'Unsigned `arm64` iOS 26.0+ device build for sideloading via SideInstaller, SideStore, or Signulous. Not App Store signed.\n\nThis project is vibecoded. The full code is right here to read—if you aren't comfortable with that, don't use it.')
+            gh release create "$TAG" "$ASSET" \
+              --title "Parasocial $TAG (Unsigned IPA)" \
+              --notes "$NOTES"
+          fi
+
+      - name: Upload Unsigned IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Parasocial-unsigned-ipa
+          path: ios/Parasocial/Parasocial-unsigned.ipa
+          retention-days: 30
